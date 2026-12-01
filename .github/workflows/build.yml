@@ -1,0 +1,13 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git clone --depth 1 https://github.com/acidanthera/MacKernelSDK.git
+      - run: make
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HDALedFix
+          path: build/HDALedFix.kext
